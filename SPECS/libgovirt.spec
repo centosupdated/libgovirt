@@ -8,19 +8,18 @@
 
 Summary: A GObject library for interacting with oVirt REST API
 Name: libgovirt
-Version: 0.3.1
-Release: 3%{?dist}%{?extra_release}
+Version: 0.3.3
+Release: 1%{?dist}%{?extra_release}
 License: LGPLv2+
 Group: Development/Libraries
 Source: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz
-Patch0: 0001-cdrom-Allow-empty-filename-when-serializing-to-XML.patch
 URL: http://people.freedesktop.org/~teuf/govirt/
 BuildRequires: glib2-devel
+BuildRequires: intltool
 BuildRequires: rest-devel >= 0.7.92
 %if %{with_gir}
 BuildRequires: gobject-introspection-devel
 %endif
-Requires: rest >= 0.7.92
 
 %description
 libgovirt is a library that allows applications to use oVirt REST API
@@ -43,7 +42,6 @@ Libraries, includes, etc. to compile with the libgovirt library
 
 %prep
 %setup -q
-%patch0 -p1
 
 %build
 %if %{with_gir}
@@ -59,6 +57,7 @@ Libraries, includes, etc. to compile with the libgovirt library
 %__make install DESTDIR=%{buildroot}
 rm -f %{buildroot}%{_libdir}/*.a
 rm -f %{buildroot}%{_libdir}/*.la
+%find_lang %{name} --with-gnome
 
 %check
 make check
@@ -67,7 +66,7 @@ make check
 
 %postun -p /sbin/ldconfig
 
-%files
+%files -f %{name}.lang
 %doc AUTHORS COPYING MAINTAINERS README
 %{_libdir}/%{name}.so.2*
 %if %{with_gir}
@@ -85,6 +84,10 @@ make check
 %endif
 
 %changelog
+* Tue May 12 2015 Christophe Fergeau <cfergeau@redhat.com> 0.3.3-1
+- Rebase to 0.3.3
+  Resolves: rhbz#1214234
+
 * Fri Oct 10 2014 Christophe Fergeau <cfergeau@redhat.com> 0.3.1-3
 - Add upstream patch allowing to remove CD images from an OvirtCdrom
   Resolves: rhbz#1151171
