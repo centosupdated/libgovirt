@@ -9,11 +9,12 @@
 Summary: A GObject library for interacting with oVirt REST API
 Name: libgovirt
 Version: 0.3.3
-Release: 1%{?dist}%{?extra_release}
+Release: 1%{?dist}.1%{?extra_release}
 License: LGPLv2+
 Group: Development/Libraries
 Source: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz
 URL: http://people.freedesktop.org/~teuf/govirt/
+Patch0001: 0001-collection-unref-the-resource-instead-of-the-resourc.patch
 BuildRequires: glib2-devel
 BuildRequires: intltool
 BuildRequires: rest-devel >= 0.7.92
@@ -42,6 +43,8 @@ Libraries, includes, etc. to compile with the libgovirt library
 
 %prep
 %setup -q
+
+%patch0001 -p1
 
 %build
 %if %{with_gir}
@@ -84,6 +87,10 @@ make check
 %endif
 
 %changelog
+* Mon Jan 04 2016 Fabiano Fidêncio <fidencio@redhat.com> 0.3.3-1.1
+- Fix crash when VM has several ISO domains
+  Resolves: rhbz#1274356
+
 * Tue May 12 2015 Christophe Fergeau <cfergeau@redhat.com> 0.3.3-1
 - Rebase to 0.3.3
   Resolves: rhbz#1214234
