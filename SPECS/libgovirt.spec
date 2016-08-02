@@ -9,12 +9,20 @@
 Summary: A GObject library for interacting with oVirt REST API
 Name: libgovirt
 Version: 0.3.3
-Release: 1%{?dist}.1%{?extra_release}
+Release: 1%{?dist}.4%{?extra_release}
 License: LGPLv2+
 Group: Development/Libraries
 Source: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz
 URL: http://people.freedesktop.org/~teuf/govirt/
 Patch0001: 0001-collection-unref-the-resource-instead-of-the-resourc.patch
+Patch0002: 0002-proxy-Document-OvirtProxy-properties.patch
+Patch0003: 0003-proxy-Readd-additional-header-API.patch
+Patch0004: 0004-proxy-Add-OvirtProxy-sso-token.patch
+Patch0005: 0005-proxy-Remove-jsessionid-cookie-when-its-value-is-NUL.patch
+Patch0006: 0006-proxy-Only-set-Prefer-persistent-auth-with-jsession-.patch
+Patch0007: 0007-proxy-Fix-persistent-session-with-oVirt-3.6.patch
+Patch0008: 0008-Force-use-of-v3-REST-API.patch
+
 BuildRequires: glib2-devel
 BuildRequires: intltool
 BuildRequires: rest-devel >= 0.7.92
@@ -42,9 +50,7 @@ parameters needed to make a SPICE/VNC connection to them.
 Libraries, includes, etc. to compile with the libgovirt library
 
 %prep
-%setup -q
-
-%patch0001 -p1
+%autosetup -S git_am
 
 %build
 %if %{with_gir}
@@ -87,6 +93,21 @@ make check
 %endif
 
 %changelog
+* Fri Jul 01 2016 Christophe Fergeau <cfergeau@redhat.com> - 0.3.3-1.4
+- Add upstream patch forcing use of the older v3 REST API as we don't support
+  yet the v4 API
+  Resolves: rhbz#1346215
+
+* Tue Jun 14 2016 Christophe Fergeau <cfergeau@redhat.com> - 0.3.3-1.3
+- Add upstream patch fixing unwanted authentication dialog for foreign menu
+  when using remote-viewer ovirt://
+  Related: rhbz#1344633
+
+* Fri Jun 10 2016 Eduardo Lima (Etrunko) <etrunko@redhat.com> 0.3.3-1.2
+- Add OvirtProxy::sso-token support for oVirt 4.0
+  Resolves: rhbz#1344633
+
+
 * Mon Jan 04 2016 Fabiano Fidêncio <fidencio@redhat.com> 0.3.3-1.1
 - Fix crash when VM has several ISO domains
   Resolves: rhbz#1274356
