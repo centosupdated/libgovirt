@@ -9,7 +9,7 @@
 Summary: A GObject library for interacting with oVirt REST API
 Name: libgovirt
 Version: 0.3.3
-Release: 1%{?dist}.4%{?extra_release}
+Release: 4%{?dist}%{?extra_release}
 License: LGPLv2+
 Group: Development/Libraries
 Source: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz
@@ -93,24 +93,21 @@ make check
 %endif
 
 %changelog
-* Fri Jul 01 2016 Christophe Fergeau <cfergeau@redhat.com> - 0.3.3-1.4
+* Fri Jul 01 2016 Christophe Fergeau <cfergeau@redhat.com> - 0.3.3-4
 - Add upstream patch forcing use of the older v3 REST API as we don't support
   yet the v4 API
   Resolves: rhbz#1346215
 
-* Tue Jun 14 2016 Christophe Fergeau <cfergeau@redhat.com> - 0.3.3-1.3
+* Tue Jun 14 2016 Christophe Fergeau <cfergeau@redhat.com> - 0.3.3-3
 - Add upstream patch fixing unwanted authentication dialog for foreign menu
   when using remote-viewer ovirt://
-  Related: rhbz#1344633
+  Resolves: rhbz#1346256
 
-* Fri Jun 10 2016 Eduardo Lima (Etrunko) <etrunko@redhat.com> 0.3.3-1.2
-- Add OvirtProxy::sso-token support for oVirt 4.0
-  Resolves: rhbz#1344633
-
-
-* Mon Jan 04 2016 Fabiano Fidêncio <fidencio@redhat.com> 0.3.3-1.1
+* Mon Jan 04 2016 Fabiano Fidêncio <fidencio@redhat.com> 0.3.3-2
 - Fix crash when VM has several ISO domains
   Resolves: rhbz#1274356
+- Add OvirtProxy::sso-token support for oVirt 4.0
+  Resolves: rhbz#1324457
 
 * Tue May 12 2015 Christophe Fergeau <cfergeau@redhat.com> 0.3.3-1
 - Rebase to 0.3.3
