@@ -57,6 +57,8 @@ Patch30: 0030-resource-Fix-ovirt_resource_init_from_xml_real-preco.patch
 Patch31: 0031-resource-Update-xml-node-in-ovirt_resource_init_from.patch
 Patch32: 0032-utils-Drop-type-member-from-OvirtXmlElement-struct.patch
 
+Patch9999: 9999-fdb37fef96d4686b04c788cda6f74a13d6856eeb.patch
+
 %if 0%{?enable_autotools}
 BuildRequires: autoconf
 BuildRequires: automake
@@ -143,6 +145,9 @@ make check
 %endif
 
 %changelog
+* Fri May 24 2019 Pablo Greco <pgreco@centosproject.org> - 0.3.4-8
+- Fix FTBFS due to expired certs
+
 * Mon Jun 11 2018 Christophe Fergeau <cfergeau@redhat.com> - 0.3.4-8
 - Sync with the rhel 7.6 package
   Resolves: rhbz#1584506
