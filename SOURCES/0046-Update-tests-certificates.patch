@@ -1,4 +1,4 @@
-From fdb37fef96d4686b04c788cda6f74a13d6856eeb Mon Sep 17 00:00:00 2001
+From d8b4c483d8e31525b1290115fbded054b4e8c3ab Mon Sep 17 00:00:00 2001
 From: "Eduardo Lima (Etrunko)" <etrunko@redhat.com>
 Date: Tue, 21 May 2019 14:30:50 -0300
 Subject: [PATCH] Update tests certificates
