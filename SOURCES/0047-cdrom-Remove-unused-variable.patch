@@ -1,0 +1,25 @@
+From 6ffccbc63ec4617123e3a6cdb32d721658bc4f50 Mon Sep 17 00:00:00 2001
+From: "Eduardo Lima (Etrunko)" <etrunko@redhat.com>
+Date: Mon, 27 May 2019 09:45:01 -0300
+Subject: [PATCH] cdrom: Remove unused variable
+
+Signed-off-by: Eduardo Lima (Etrunko) <etrunko@redhat.com>
+---
+ govirt/ovirt-cdrom.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/govirt/ovirt-cdrom.c b/govirt/ovirt-cdrom.c
+index 5bab7d3..f625a0c 100644
+--- a/govirt/ovirt-cdrom.c
++++ b/govirt/ovirt-cdrom.c
+@@ -100,7 +100,6 @@ static gboolean ovirt_cdrom_init_from_xml(OvirtResource *resource,
+                                           RestXmlNode *node,
+                                           GError **error)
+ {
+-    gboolean ret = FALSE;
+     char *name;
+     OvirtResourceClass *parent_class;
+     OvirtXmlElement cdrom_elements[] = {
+-- 
+2.21.0
+
