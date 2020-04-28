@@ -1,0 +1,26 @@
+From 8401d58557bfe45a5289e37bbd443335b49ee32a Mon Sep 17 00:00:00 2001
+From: "Eduardo Lima (Etrunko)" <etrunko@redhat.com>
+Date: Tue, 21 Jan 2020 10:41:18 -0300
+Subject: [PATCH] tests: Update VM XML according to new API version
+
+Signed-off-by: Eduardo Lima (Etrunko) <etrunko@redhat.com>
+---
+ tests/test-govirt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tests/test-govirt.c b/tests/test-govirt.c
+index fd4e0af..99901e0 100644
+--- a/tests/test-govirt.c
++++ b/tests/test-govirt.c
+@@ -136,7 +136,7 @@ static void test_govirt_list_vms(void)
+                               <vm href=\"api/vms/uuid1\" id=\"uuid1\"> \
+                                 <name>vm1</name> \
+                                 <type>desktop</type> \
+-                                <status><state>up</state></status> \
++                                <status>up</status> \
+                                 <display> \
+                                     <type>spice</type> \
+                                     <address>10.0.0.123</address> \
+-- 
+2.25.1
+

@@ -17,7 +17,7 @@
 Summary: A GObject library for interacting with oVirt REST API
 Name: libgovirt
 Version: 0.3.4
-Release: 9%{?dist}%{?extra_release}
+Release: 12%{?dist}%{?extra_release}
 License: LGPLv2+
 Group: Development/Libraries
 Source0: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz
@@ -71,6 +71,11 @@ Patch44: 0044-proxy-Don-t-try-to-unref-NULL-root-node.patch
 Patch45: 0045-utils-Check-for-valid-data-before-calling-rest_xml_p.patch
 Patch46: 0046-Update-tests-certificates.patch
 Patch47: 0047-cdrom-Remove-unused-variable.patch
+Patch48: 0047-vm-display-Add-support-for-parsing-certificate-data.patch
+Patch49: 0048-proxy-Do-not-overwrite-certificate-data-from-display.patch
+Patch50: 0049-proxy-Do-not-leak-display-object.patch
+Patch51: 0050-Add-support-for-oVirt-API-v4.patch
+Patch52: 0051-tests-Update-VM-XML-according-to-new-API-version.patch
 
 %if 0%{?enable_autotools}
 BuildRequires: autoconf
@@ -158,6 +163,18 @@ make check
 %endif
 
 %changelog
+* Thu Apr 9 2020 Tomas Pelka <tpelka@redhat.com> - 0.3.4-12
+- Bumped version and rebuildccagaincafter z-stream unfreeze to trigger gating for 8.2.0.z properly
+  Resolves: rhbz#1813962
+
+* Mon Mar 16 2020 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.4-11
+- Bumped version and rebuild to trigger gating for 8.2.0.z properly
+  Resolves: rhbz#1813962
+
+* Mon Mar 16 2020 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.4-10
+- Update to RHV REST API version 4
+  Resolves: rhbz#1813962
+
 * Mon Aug 2 2019 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.4-9
 - Sync with the rhel 7.7 package
   Related: rhbz#1717900
