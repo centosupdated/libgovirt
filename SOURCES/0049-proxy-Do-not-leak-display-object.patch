@@ -1,0 +1,26 @@
+From 61b2753958118b910dfbc9270cccfee80d165b0a Mon Sep 17 00:00:00 2001
+From: "Eduardo Lima (Etrunko)" <etrunko@redhat.com>
+Date: Thu, 3 Oct 2019 17:18:58 -0300
+Subject: [PATCH] proxy: Do not leak display object
+
+Signed-off-by: Eduardo Lima (Etrunko) <etrunko@redhat.com>
+---
+ govirt/ovirt-proxy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/govirt/ovirt-proxy.c b/govirt/ovirt-proxy.c
+index 74604dd..92c5ed0 100644
+--- a/govirt/ovirt-proxy.c
++++ b/govirt/ovirt-proxy.c
+@@ -636,7 +636,7 @@ static void ovirt_proxy_update_vm_display_ca(OvirtProxy *proxy)
+             g_object_get(G_OBJECT(display), "ca-cert", &ca_cert, NULL);
+             if (ca_cert != NULL) {
+                 g_byte_array_unref(ca_cert);
+-                ca_cert = NULL;
++                g_object_unref(display);
+                 continue;
+             }
+ 
+-- 
+2.21.0
+

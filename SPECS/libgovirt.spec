@@ -17,7 +17,7 @@
 Summary: A GObject library for interacting with oVirt REST API
 Name: libgovirt
 Version: 0.3.4
-Release: 3%{?dist}%{?extra_release}
+Release: 4%{?dist}%{?extra_release}
 License: LGPLv2+
 Group: Development/Libraries
 Source: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz
@@ -68,6 +68,9 @@ Patch43: 0043-cdrom-Set-file-property-using-OvirtXmlElement-struct.patch
 Patch44: 0044-proxy-Don-t-try-to-unref-NULL-root-node.patch
 Patch45: 0045-utils-Check-for-valid-data-before-calling-rest_xml_p.patch
 Patch46: 0046-Update-tests-certificates.patch
+Patch47: 0047-vm-display-Add-support-for-parsing-certificate-data.patch
+Patch48: 0048-proxy-Do-not-overwrite-certificate-data-from-display.patch
+Patch49: 0049-proxy-Do-not-leak-display-object.patch
 
 %if 0%{?enable_autotools}
 BuildRequires: autoconf
@@ -153,6 +156,10 @@ make check
 %endif
 
 %changelog
+* Thu Oct 03 2019 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.4-4
+- Use certificate data from XML
+  Resolves: rhbz#https://bugzilla.redhat.com/show_bug.cgi?id=1402909
+
 * Tue Apr 09 2019 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.4-2
 - Parse XML nodes automatically
   Related: rhbz#1427467
