@@ -17,13 +17,17 @@
 Summary: A GObject library for interacting with oVirt REST API
 Name: libgovirt
 Version: 0.3.7
-Release: 1%{?dist}%{?extra_release}
+Release: 3%{?dist}%{?extra_release}
 License: LGPLv2+
 Group: Development/Libraries
 Source0: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz
 Source1: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz.sig
 Source2: etrunko-57E1C130.keyring
 URL: https://gitlab.gnome.org/GNOME/libgovirt
+
+Patch0001: 0001-Initial-support-for-Disks.patch
+Patch0002: 0002-ovirt-storage-domain-Introduce-ovirt_storage_domain_.patch
+Patch0003: 0003-ovirt-disk-Fix-content-type-property-name.patch
 
 %if 0%{?enable_autotools}
 BuildRequires: autoconf
@@ -111,6 +115,14 @@ make check
 %endif
 
 %changelog
+* Tue Jun 16 2020 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.7-3
+- Fix content-type property name
+  Resolves: rhbz#1847223
+
+* Tue Jun 16 2020 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.7-2
+- Add support for storage domains 'disks' query
+  Resolves: rhbz#1847223
+
 * Fri May 08 2020 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.7-1
 - Rebase to latest upstream version
   Resolves: rhbz#1801226
