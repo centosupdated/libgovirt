@@ -17,7 +17,7 @@
 Summary: A GObject library for interacting with oVirt REST API
 Name: libgovirt
 Version: 0.3.4
-Release: 4%{?dist}%{?extra_release}
+Release: 5%{?dist}%{?extra_release}
 License: LGPLv2+
 Group: Development/Libraries
 Source: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz
@@ -71,6 +71,8 @@ Patch46: 0046-Update-tests-certificates.patch
 Patch47: 0047-vm-display-Add-support-for-parsing-certificate-data.patch
 Patch48: 0048-proxy-Do-not-overwrite-certificate-data-from-display.patch
 Patch49: 0049-proxy-Do-not-leak-display-object.patch
+Patch51: 0050-Add-support-for-oVirt-API-v4.patch
+Patch52: 0051-tests-Update-VM-XML-according-to-new-API-version.patch
 
 %if 0%{?enable_autotools}
 BuildRequires: autoconf
@@ -156,6 +158,10 @@ make check
 %endif
 
 %changelog
+* Wed May 06 2020 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.4-5
+- Update to RHV REST API version 4
+  Resolves: rhbz#1832281
+
 * Thu Oct 03 2019 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.4-4
 - Use certificate data from XML
   Resolves: rhbz#https://bugzilla.redhat.com/show_bug.cgi?id=1402909
