@@ -16,66 +16,18 @@
 
 Summary: A GObject library for interacting with oVirt REST API
 Name: libgovirt
-Version: 0.3.4
-Release: 12%{?dist}%{?extra_release}
+Version: 0.3.7
+Release: 3%{?dist}%{?extra_release}
 License: LGPLv2+
 Group: Development/Libraries
 Source0: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz
-Source1: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz.sign
-Source2: cfergeau-29AC6C82.keyring
-URL: http://people.freedesktop.org/~teuf/govirt/
-Patch01: 0001-proxy-Fix-persistent-session-with-oVirt-3.6.patch
-Patch02: 0002-Force-use-of-v3-REST-API.patch
-Patch03: 0003-New-storage-format-added-in-oVirt-4.1.patch
-Patch04: 0004-proxy-Hold-reference-to-cancellable-object.patch
-Patch05: 0005-proxy-Check-if-operation-is-cancelled-before-disconn.patch
-Patch06: 0006-storage-domain-Factor-out-property-value-setting-fro.patch
-Patch07: 0007-storage-domain-use-explicit-initialization-of-struct.patch
-Patch08: 0008-storage-domain-Move-out-ovirt_resource_parse_xml-to-.patch
-Patch09: 0009-utils-Remove-unused-function-ovirt_rest_xml_node_get.patch
-Patch10: 0010-utils-Rename-ovirt_rest_xml_node_get_content_va-to-o.patch
-Patch11: 0011-utils-Retrieve-node-attributes-in-ovirt_resource_par.patch
-Patch12: 0012-utils-Support-G_TYPE_STRING-in-_set_property_value_f.patch
-Patch13: 0013-utils-Support-G_TYPE_STRV-in-_set_property_value_fro.patch
-Patch14: 0014-Introduce-auxiliary-function-ovirt_sub_collection_ne.patch
-Patch15: 0015-New-API-functions-to-enable-search-queries-of-collec.patch
-Patch16: 0016-Introduce-ovirt_resource_new-functions.patch
-Patch17: 0017-Use-ovirt_resource_new-functions-instead-of-g_initab.patch
-Patch18: 0018-Move-resource-type-definitions-to-ovirt-types.h.patch
-Patch19: 0019-Initial-support-for-hosts.patch
-Patch20: 0020-Initial-support-for-clusters.patch
-Patch21: 0021-Initial-support-for-data-centers.patch
-Patch22: 0022-vm-Introduce-ovirt_vm_get_host.patch
-Patch23: 0023-vm-Introduce-ovirt_vm_get_cluster.patch
-Patch24: 0024-host-Introduce-ovirt_host_get_cluster.patch
-Patch25: 0025-cluster-Introduce-ovirt_cluster_get_data_center.patch
-Patch26: 0026-storage-domain-Retrieve-data-center-ids.patch
-Patch27: 0027-Add-missing-include-in-govirt.h.patch
-Patch28: 0028-resource-Fix-ovirt_resource_rest_call_sync-return-va.patch
-Patch29: 0029-resource-Fix-ovirt_resource_rest_call_sync-crash-on-.patch
-Patch30: 0030-resource-Fix-ovirt_resource_init_from_xml_real-preco.patch
-Patch31: 0031-resource-Update-xml-node-in-ovirt_resource_init_from.patch
-Patch32: 0032-utils-Drop-type-member-from-OvirtXmlElement-struct.patch
-Patch33: 0033-utils-Support-G_TYPE_UINT-in-_set_property_value_fro.patch
-Patch34: 0034-utils-Improve-log-message-when-subnode-is-not-found.patch
-Patch35: 0035-utils-Factor-out-basic-value-type-setting-from-_set_.patch
-Patch36: 0036-utils-Get-enum-default-value-from-GParamSpec.patch
-Patch37: 0037-vm-Set-vm-state-property-using-OvirtXmlElement-struc.patch
-Patch38: 0038-vm-Set-values-of-OvirtVmDisplay-using-OvirtXmlElemen.patch
-Patch39: 0039-vm-display-Move-XML-parsing-from-ovirt-vm-xml.c-file.patch
-Patch40: 0040-vm-Set-ticket-expiry-using-OvirtXmlElement-struct.patch
-Patch41: 0041-test-govirt-Add-display-node-to-vm-XMLs.patch
-Patch42: 0042-proxy-Set-detailed-error-message-for-async-call.patch
-Patch43: 0043-cdrom-Set-file-property-using-OvirtXmlElement-struct.patch
-Patch44: 0044-proxy-Don-t-try-to-unref-NULL-root-node.patch
-Patch45: 0045-utils-Check-for-valid-data-before-calling-rest_xml_p.patch
-Patch46: 0046-Update-tests-certificates.patch
-Patch47: 0047-cdrom-Remove-unused-variable.patch
-Patch48: 0047-vm-display-Add-support-for-parsing-certificate-data.patch
-Patch49: 0048-proxy-Do-not-overwrite-certificate-data-from-display.patch
-Patch50: 0049-proxy-Do-not-leak-display-object.patch
-Patch51: 0050-Add-support-for-oVirt-API-v4.patch
-Patch52: 0051-tests-Update-VM-XML-according-to-new-API-version.patch
+Source1: http://ftp.gnome.org/pub/GNOME/sources/libgovirt/0.3/%{name}-%{version}.tar.xz.sig
+Source2: etrunko-57E1C130.keyring
+URL: https://gitlab.gnome.org/GNOME/libgovirt
+
+Patch0001: 0001-Initial-support-for-Disks.patch
+Patch0002: 0002-ovirt-storage-domain-Introduce-ovirt_storage_domain_.patch
+Patch0003: 0003-ovirt-disk-Fix-content-type-property-name.patch
 
 %if 0%{?enable_autotools}
 BuildRequires: autoconf
@@ -163,9 +115,17 @@ make check
 %endif
 
 %changelog
-* Thu Apr 9 2020 Tomas Pelka <tpelka@redhat.com> - 0.3.4-12
-- Bumped version and rebuildccagaincafter z-stream unfreeze to trigger gating for 8.2.0.z properly
-  Resolves: rhbz#1813962
+* Tue Jun 16 2020 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.7-3
+- Fix content-type property name
+  Resolves: rhbz#1847223
+
+* Tue Jun 16 2020 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.7-2
+- Add support for storage domains 'disks' query
+  Resolves: rhbz#1847223
+
+* Fri May 08 2020 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.7-1
+- Rebase to latest upstream version
+  Resolves: rhbz#1801226
 
 * Mon Mar 16 2020 Eduardo Lima (Etrunko) <etrunko@redhat.com> - 0.3.4-11
 - Bumped version and rebuild to trigger gating for 8.2.0.z properly
